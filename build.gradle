@@ -23,9 +23,12 @@ repositories {
 
 configurations {
     // some transitive dependencies which should not be needed
-    all*.exclude group: 'org.apache.httpcomponents'
-    all*.exclude group: 'log4j'
-    all*.exclude group: 'net.java.dev.jna'
+	configureEach {
+		exclude group: 'org.apache.httpcomponents'
+		exclude group: 'log4j'
+		exclude group: 'net.java.dev.jna'
+	}
+
 }
 
 dependencies {
@@ -49,7 +52,7 @@ test {
 }
 
 wrapper {
-    gradleVersion = '8.14.3'
+    gradleVersion = '9.9.3'
 }
 
 tasks.register('example', JavaExec) {
